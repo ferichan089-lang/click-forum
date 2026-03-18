@@ -83,7 +83,7 @@ export const feedPosts: Post[] = [
     likes: 234,
     comments: 56,
     reposts: 23,
-    timestamp: new Date(Date.now() - 1000 * 60 * 15),
+    timestamp: "15m",
     isLiked: false,
   },
   {
@@ -99,7 +99,7 @@ export const feedPosts: Post[] = [
     likes: 567,
     comments: 89,
     reposts: 78,
-    timestamp: new Date(Date.now() - 1000 * 60 * 45),
+    timestamp: "45m",
     isLiked: true,
   },
   {
@@ -114,7 +114,7 @@ export const feedPosts: Post[] = [
     likes: 892,
     comments: 145,
     reposts: 234,
-    timestamp: new Date(Date.now() - 1000 * 60 * 60 * 2),
+    timestamp: "2h",
     isLiked: false,
   },
   {
@@ -129,7 +129,7 @@ export const feedPosts: Post[] = [
     likes: 1234,
     comments: 234,
     reposts: 456,
-    timestamp: new Date(Date.now() - 1000 * 60 * 60 * 5),
+    timestamp: "5h",
     isLiked: false,
   },
   {
@@ -145,7 +145,7 @@ export const feedPosts: Post[] = [
     likes: 456,
     comments: 67,
     reposts: 89,
-    timestamp: new Date(Date.now() - 1000 * 60 * 60 * 8),
+    timestamp: "8h",
     isLiked: true,
   },
 ];

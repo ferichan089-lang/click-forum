@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { Wallet, ChevronDown, Copy, LogOut, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,12 +14,28 @@ import { useWallet } from "@/lib/wallet-context";
 import { Spinner } from "@/components/ui/spinner";
 
 export function WalletButton() {
+  const [mounted, setMounted] = useState(false);
   const { isConnected, isConnecting, address, balance, connect, disconnect } =
     useWallet();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const formatAddress = (addr: string) => {
     return `${addr.slice(0, 6)}...${addr.slice(-4)}`;
   };
+
+  // Always render the same initial state on server and client
+  if (!mounted) {
+    return (
+      <Button className="gap-2">
+        <Wallet className="h-4 w-4" />
+        <span className="hidden sm:inline">Connect Wallet</span>
+        <span className="sm:hidden">Connect</span>
+      </Button>
+    );
+  }
 
   if (isConnecting) {
     return (

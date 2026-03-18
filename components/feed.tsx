@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PostCard } from "./post-card";
 import { CreatePost } from "./create-post";
@@ -8,11 +8,16 @@ import { feedPosts } from "@/lib/mock-data";
 import type { Post } from "@/lib/types";
 
 export function Feed() {
-  const [posts, setPosts] = useState<Post[]>(feedPosts);
+  const [posts, setPosts] = useState<Post[]>(() => [...feedPosts]);
+  
+  const trendingPosts = useMemo(() => 
+    [...posts].sort((a, b) => b.likes - a.likes), 
+    [posts]
+  );
 
   const handleNewPost = (content: string) => {
     const newPost: Post = {
-      id: Date.now().toString(),
+      id: `new-${posts.length + 1}`,
       author: {
         address: "0xYOUR...ADDR",
         displayName: "You",
@@ -22,7 +27,7 @@ export function Feed() {
       likes: 0,
       comments: 0,
       reposts: 0,
-      timestamp: new Date(),
+      timestamp: "now",
       isLiked: false,
     };
     setPosts([newPost, ...posts]);
@@ -69,11 +74,9 @@ export function Feed() {
         </TabsContent>
         
         <TabsContent value="trending" className="mt-4 space-y-4">
-          {posts
-            .sort((a, b) => b.likes - a.likes)
-            .map((post) => (
-              <PostCard key={post.id} post={post} />
-            ))}
+          {trendingPosts.map((post) => (
+            <PostCard key={post.id} post={post} />
+          ))}
         </TabsContent>
       </Tabs>
     </div>

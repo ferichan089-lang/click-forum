@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ImagePlus, AtSign, Smile } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -14,7 +14,14 @@ interface CreatePostProps {
 
 export function CreatePost({ onPost }: CreatePostProps) {
   const [content, setContent] = useState("");
+  const [mounted, setMounted] = useState(false);
   const { isConnected } = useWallet();
+  
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+  
+  const canInteract = mounted && isConnected;
 
   const handleSubmit = () => {
     if (content.trim()) {
@@ -29,20 +36,20 @@ export function CreatePost({ onPost }: CreatePostProps) {
         <div className="flex gap-3">
           <Avatar className="h-10 w-10 shrink-0">
             <AvatarFallback className="bg-primary/20 text-primary">
-              {isConnected ? "YO" : "??"}
+              {canInteract ? "YO" : "??"}
             </AvatarFallback>
           </Avatar>
 
           <div className="min-w-0 flex-1">
             <Textarea
               placeholder={
-                isConnected
+                canInteract
                   ? "What's happening in the memecoin world?"
                   : "Connect wallet to post..."
               }
               value={content}
               onChange={(e) => setContent(e.target.value)}
-              disabled={!isConnected}
+              disabled={!canInteract}
               className="min-h-[80px] resize-none border-0 bg-transparent p-0 text-lg placeholder:text-muted-foreground focus-visible:ring-0"
             />
 
@@ -52,7 +59,7 @@ export function CreatePost({ onPost }: CreatePostProps) {
                   variant="ghost"
                   size="icon"
                   className="h-8 w-8 text-primary hover:bg-primary/10"
-                  disabled={!isConnected}
+                  disabled={!canInteract}
                 >
                   <ImagePlus className="h-5 w-5" />
                 </Button>
@@ -60,7 +67,7 @@ export function CreatePost({ onPost }: CreatePostProps) {
                   variant="ghost"
                   size="icon"
                   className="h-8 w-8 text-primary hover:bg-primary/10"
-                  disabled={!isConnected}
+                  disabled={!canInteract}
                 >
                   <AtSign className="h-5 w-5" />
                 </Button>
@@ -68,7 +75,7 @@ export function CreatePost({ onPost }: CreatePostProps) {
                   variant="ghost"
                   size="icon"
                   className="h-8 w-8 text-primary hover:bg-primary/10"
-                  disabled={!isConnected}
+                  disabled={!canInteract}
                 >
                   <Smile className="h-5 w-5" />
                 </Button>
@@ -76,7 +83,7 @@ export function CreatePost({ onPost }: CreatePostProps) {
 
               <Button
                 onClick={handleSubmit}
-                disabled={!isConnected || !content.trim()}
+                disabled={!canInteract || !content.trim()}
                 className="px-6"
               >
                 Post

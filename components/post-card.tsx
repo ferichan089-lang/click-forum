@@ -17,16 +17,7 @@ import { Badge } from "@/components/ui/badge";
 import type { Post } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-function formatTimeAgo(date: Date): string {
-  const seconds = Math.floor((Date.now() - date.getTime()) / 1000);
-  if (seconds < 60) return `${seconds}s`;
-  const minutes = Math.floor(seconds / 60);
-  if (minutes < 60) return `${minutes}m`;
-  const hours = Math.floor(minutes / 60);
-  if (hours < 24) return `${hours}h`;
-  const days = Math.floor(hours / 24);
-  return `${days}d`;
-}
+
 
 function formatNumber(num: number): string {
   if (num >= 1e6) return `${(num / 1e6).toFixed(1)}M`;
@@ -62,7 +53,7 @@ export function PostCard({ post }: { post: Post }) {
                 </span>
                 <span className="text-muted-foreground">·</span>
                 <span className="text-sm text-muted-foreground">
-                  {formatTimeAgo(post.timestamp)}
+                  {post.timestamp}
                 </span>
               </div>
               <Button variant="ghost" size="icon" className="h-8 w-8">

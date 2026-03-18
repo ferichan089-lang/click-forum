@@ -22,7 +22,7 @@ export interface Post {
   likes: number;
   comments: number;
   reposts: number;
-  timestamp: Date;
+  timestamp: string;
   isLiked: boolean;
 }
 
