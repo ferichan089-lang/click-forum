@@ -11,6 +11,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useWallet } from "@/lib/wallet-context";
+import { getAvalancheChainConfig } from "@/lib/avalanche-chain";
 import { Spinner } from "@/components/ui/spinner";
 
 export function WalletButton() {
@@ -46,6 +47,8 @@ export function WalletButton() {
     );
   }
 
+  const avaxChain = getAvalancheChainConfig();
+
   if (!isConnected) {
     return (
       <Button onClick={connect} className="gap-2">
@@ -72,7 +75,7 @@ export function WalletButton() {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">
         <div className="px-2 py-2">
-          <p className="text-sm font-medium">Connected to Base</p>
+          <p className="text-sm font-medium">Connected to {avaxChain.chainName}</p>
           <p className="text-xs text-muted-foreground">
             {formatAddress(address!)}
           </p>
@@ -80,7 +83,9 @@ export function WalletButton() {
         <DropdownMenuSeparator />
         <div className="px-2 py-2">
           <p className="text-xs text-muted-foreground">Balance</p>
-          <p className="text-lg font-semibold">{balance} ETH</p>
+          <p className="text-lg font-semibold">
+            {balance} {avaxChain.nativeSymbol}
+          </p>
         </div>
         <DropdownMenuSeparator />
         <DropdownMenuItem
@@ -89,9 +94,17 @@ export function WalletButton() {
           <Copy className="mr-2 h-4 w-4" />
           Copy Address
         </DropdownMenuItem>
-        <DropdownMenuItem>
+        <DropdownMenuItem
+          onClick={() =>
+            window.open(
+              avaxChain.addressExplorerUrl(address!),
+              "_blank",
+              "noopener,noreferrer",
+            )
+          }
+        >
           <ExternalLink className="mr-2 h-4 w-4" />
-          View on Basescan
+          View on Snowtrace
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem

@@ -25,11 +25,11 @@ export function Header() {
           </Sheet>
           
           <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
-              <span className="text-lg font-bold text-primary-foreground">M</span>
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg overflow-hidden bg-primary/10">
+              <img src="/logo.png" alt="Click Logo" className="h-full w-full object-cover" />
             </div>
             <span className="hidden text-xl font-bold tracking-tight sm:inline-block">
-              MemeHub
+              Click
             </span>
           </div>
         </div>
@@ -38,7 +38,7 @@ export function Header() {
           <div className="relative">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
-              placeholder="Search tokens, users, posts..."
+              placeholder="Search communities, posts..."
               className="h-10 bg-secondary pl-10"
             />
           </div>

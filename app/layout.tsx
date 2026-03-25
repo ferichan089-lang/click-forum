@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Inter, Space_Grotesk } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
+import { Toaster } from 'sonner'
 
 const inter = Inter({ 
   subsets: ["latin"],
@@ -14,8 +15,8 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: 'MemeHub - Community Platform for Memecoins',
-  description: 'The social hub for memecoin traders. Connect your wallet, discuss trending tokens, and join the degen community.',
+  title: 'Click - Social Forum Platform',
+  description: 'The ultimate social platform for joining communities and discussing your favorite topics.',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -45,6 +46,7 @@ export default function RootLayout({
     <html lang="en" className="dark">
       <body className={`${inter.variable} ${spaceGrotesk.variable} font-sans antialiased`}>
         {children}
+        <Toaster richColors position="top-center" />
         <Analytics />
       </body>
     </html>

@@ -14,9 +14,12 @@ export interface Post {
   id: string;
   author: {
     address: string;
+    /** Dirección 0x completa del autor (Fuji) para `like()` on-chain */
+    walletAddress?: string;
     displayName: string;
     avatar: string;
   };
+  community: string;
   content: string;
   token?: Token;
   likes: number;

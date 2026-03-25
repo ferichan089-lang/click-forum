@@ -3,11 +3,11 @@
 import {
   Home,
   TrendingUp,
-  Users,
-  Star,
-  Wallet,
+  MessageSquare,
+  Hash,
+  Compass,
   Settings,
-  ExternalLink,
+  PlusCircle,
 } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
@@ -15,15 +15,14 @@ import { Button } from "@/components/ui/button";
 
 const navigation = [
   { name: "Home", href: "/", icon: Home },
-  { name: "Trending", href: "/trending", icon: TrendingUp },
-  { name: "Communities", href: "/communities", icon: Users },
-  { name: "Watchlist", href: "/watchlist", icon: Star },
-  { name: "Portfolio", href: "/portfolio", icon: Wallet },
+  { name: "Popular", href: "/popular", icon: TrendingUp },
+  { name: "Explore", href: "/explore", icon: Compass },
 ];
 
-const resources = [
-  { name: "Documentation", href: "#", icon: ExternalLink },
-  { name: "Settings", href: "/settings", icon: Settings },
+const mockCommunities = [
+  { name: "c/technology", href: "/c/technology", icon: Hash },
+  { name: "c/crypto", href: "/c/crypto", icon: Hash },
+  { name: "c/gaming", href: "/c/gaming", icon: Hash },
 ];
 
 export function Sidebar({ className }: { className?: string }) {
@@ -35,10 +34,10 @@ export function Sidebar({ className }: { className?: string }) {
       )}
     >
       <div className="mb-6 flex items-center gap-2 px-3 lg:hidden">
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
-          <span className="text-lg font-bold text-primary-foreground">M</span>
+        <div className="flex h-8 w-8 items-center justify-center rounded-lg overflow-hidden bg-primary/10">
+          <img src="/logo.png" alt="Click Logo" className="h-full w-full object-cover" />
         </div>
-        <span className="text-xl font-bold tracking-tight">MemeHub</span>
+        <span className="text-xl font-bold tracking-tight">Click</span>
       </div>
 
       <nav className="flex flex-1 flex-col gap-1">
@@ -60,11 +59,16 @@ export function Sidebar({ className }: { className?: string }) {
         </div>
 
         <div className="mt-8">
-          <p className="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            Resources
-          </p>
+          <div className="mb-2 px-3 flex items-center justify-between">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              My Communities
+            </p>
+            <Button variant="ghost" size="icon" className="h-5 w-5 hover:bg-transparent text-muted-foreground hover:text-primary">
+              <PlusCircle className="h-4 w-4" />
+            </Button>
+          </div>
           <div className="space-y-1">
-            {resources.map((item) => (
+            {mockCommunities.map((item) => (
               <Link key={item.name} href={item.href}>
                 <Button
                   variant="ghost"
@@ -81,17 +85,14 @@ export function Sidebar({ className }: { className?: string }) {
 
       <div className="mt-auto rounded-lg border border-sidebar-border bg-sidebar-accent p-4">
         <p className="text-sm font-medium text-sidebar-foreground">
-          Join the community
+          Create a Community
         </p>
         <p className="mt-1 text-xs text-muted-foreground">
-          Connect with other memecoin enthusiasts
+          Start a new hub for your favorite topic and invite friends.
         </p>
         <div className="mt-3 flex gap-2">
-          <Button size="sm" className="flex-1">
-            Discord
-          </Button>
-          <Button size="sm" variant="outline" className="flex-1">
-            Twitter
+          <Button size="sm" className="flex-1 bg-primary text-primary-foreground">
+            Create
           </Button>
         </div>
       </div>
